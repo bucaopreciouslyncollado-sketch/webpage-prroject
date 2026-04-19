@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agoo Tourism - Discover La Union</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #2c6e49;
+            --secondary-color: #4c956c;
+            --accent-color: #fefee3;
+            --light-color: #d8f3dc;
+            --dark-color: #1b4332;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fafafa;
+        }
+        
+        .navbar {
+            background-color: var(--primary-color) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://placehold.co/1200x600/2c6e49/fefee3?text=Agoo+Landscape') center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            color: white;
+        }
+        
+        .attraction-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .attraction-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .business-card {
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .business-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .section-title {
+            position: relative;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            color: var(--dark-color);
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-color);
+        }
+        
+        .custom-btn {
+            background-color: var(--primary-color);
+            border: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .custom-btn:hover {
+            background-color: var(--dark-color);
+            transform: scale(1.05);
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 50px 0 20px;
+        }
+        
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-icon:hover {
+            background-color: var(--accent-color);
+            color: var(--dark-color);
+            transform: translateY(-3px);
+        }
+        
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .modal-content {
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-umbrella-beach me-2"></i>Agoo Tourism
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#attractions">Attractions</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#events">Events</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#businesses">Businesses</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="container text-center fade-in">
+            <h1 class="display-3 fw-bold mb-4">Welcome to Agoo, La Union</h1>
+            <p class="lead mb-4">Discover the Heritage, Beauty, and Culture of Our Beloved Town</p>
+            <a href="#attractions" class="btn custom-btn btn-lg">Explore Attractions</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">About Agoo</h2>
+                </div>
+                <div class="col-md-6 mb-4">
+                    <div id="aboutCarousel" class="carousel slide carousel-container" data-bs-ride="carousel">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#aboutCarousel" data-bs-slide-to="0" class="active"></button>
+                            <button type="button" data-bs-target="#aboutCarousel" data-bs-slide-to="1"></button>
+                            <button type="button" data-bs-target="#aboutCarousel" data-bs-slide-to="2"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="8748071503_800b1e55c8_b.jpg" class="d-block w-100 img-fluid" alt="Agoo Historical Site">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="1.jpg" class="d-block w-100 img-fluid" alt="Heritage Building">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="1.webp" class="d-block w-100 img-fluid" alt="Historic Center">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#aboutCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#aboutCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h3>Our Rich Heritage</h3>
+                    <p>Agoo, established in 1578, is one of the oldest towns in La Union. Known for its historical significance and cultural richness, Agoo has been a center of commerce and spirituality for centuries.</p>
+                    <p>The town is home to significant religious sites and historical landmarks that reflect our deep-rooted Catholic faith and Spanish colonial influence.</p>
+                    
+                    <h4 class="mt-4">Our Vision</h4>
+                    <p>To promote sustainable tourism that preserves our cultural heritage while providing economic opportunities for our community, making Agoo a premier destination for heritage and eco-tourism.</p>
+                    
+                    <h4>Mission</h4>
+                    <p>We aim to showcase Agoo's unique blend of history, culture, and natural beauty through responsible tourism that benefits both visitors and our local community.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attractions Section -->
+    <section id="attractions" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Top Attractions</h2>
+                    <p class="lead">Discover the most beautiful places in Agoo</p>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card attraction-card h-100">
+                        <img src="6.jpg" class="card-img-top" alt="Basilica Minore">
+                        <div class="card-body">
+                            <h5 class="card-title">Basilica Minore of Our Lady of Charity</h5>
+                            <p class="card-text">A historic religious site dedicated to Our Lady of Charity, featuring beautiful architecture and spiritual significance.</p>
+                            <button class="btn custom-btn" data-bs-toggle="modal" data-bs-target="#attraction1">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card attraction-card h-100">
+                        <img src="5.jpg" class="card-img-top" alt="Agoo Beach">
+                        <div class="card-body">
+                            <h5 class="card-title">Agoo Beach</h5>
+                            <p class="card-text">A serene coastal area perfect for relaxation and enjoying the natural beauty of La Union's coastline.</p>
+                            <button class="btn custom-btn" data-bs-toggle="modal" data-bs-target="#attraction2">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card attraction-card h-100">
+                        <img src="OIP.jpg" alt="Eco Park">
+                        <div class="card-body">
+                            <h5 class="card-title">Agoo Eco Park</h5>
+                            <p class="card-text">A natural reserve offering hiking trails, bird watching, and opportunities to connect with nature.</p>
+                            <button class="btn custom-btn" data-bs-toggle="modal" data-bs-target="#attraction3">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card attraction-card h-100">
+                        <img src="eagle_of_the_north_by_wen1ci_df323ek-pre.jpg" class="card-img-top" alt="Eagle of the North">
+                        <div class="card-body">
+                            <h5 class="card-title">Eagle of the North</h5>
+                            <p class="card-text">A magnificent monument symbolizing strength and freedom, representing the spirit of Agoo and its people.</p>
+                            <button class="btn custom-btn" data-bs-toggle="modal" data-bs-target="#attraction4">View Details</button>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card attraction-card h-100">
+                        <img src="OIP.webp" class="card-img-top" alt="Public Plaza">
+                        <div class="card-body">
+                            <h5 class="card-title">Public Plaza of Agoo</h5>
+                            <p class="card-text">The heart of Agoo where locals gather, featuring beautiful landscaping and historical markers.</p>
+                            <button class="btn custom-btn" data-bs-toggle="modal" data-bs-target="#attraction5">View Details</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card attraction-card h-100">
+                        <img src="istockphoto-2226943297-612x612.jpg" class="card-img-top" alt="Cultural Center">
+                        <div class="card-body">
+                            <h5 class="card-title">Agoo Cultural Center</h5>
+                            <p class="card-text">A venue showcasing local arts, crafts, and cultural performances that celebrate Agoo's heritage.</p>
+                            <button class="btn custom-btn" data-bs-toggle="modal" data-bs-target="#attraction6">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Festivals & Events</h2>
+                    <p class="lead">Celebrate with us during our special occasions</p>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="8.jpg" class="card-img-top" alt="Town Fiesta">
+                        <div class="card-body">
+                            <h5 class="card-title">Annual Town Fiesta</h5>
+                            <p class="card-text"><strong>Month:</strong> May</p>
+                            <p>A vibrant celebration with street dancing, parades, and traditional festivities honoring our patron saint.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="nuestra-senora-de-caridad-de-agoo.jpg" class="card-img-top" alt="Religious Celebration">
+                        <div class="card-body">
+                            <h5 class="card-title">Feast of Our Lady of Charity</h5>
+                            <p class="card-text"><strong>Month:</strong> September</p>
+                            <p>Religious observances at the Basilica with pilgrims from across the region participating in novenas and masses.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="Festival-Highlights-1.jpg" class="card-img-top" alt="Cultural Festival">
+                        <div class="card-body">
+                            <h5 class="card-title">Heritage Month</h5>
+                            <p class="card-text"><strong>Month:</strong> May</p>
+                            <p>Cultural presentations, historical reenactments, and exhibitions highlighting Agoo's rich history and traditions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Local Businesses Section -->
+    <section id="businesses" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Local Businesses</h2>
+                    <p class="lead">Support our local entrepreneurs</p>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card business-card h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5><i class="fas fa-utensils me-2"></i>Restaurant</h5>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Maria's Seaside Kitchen</h5>
+                            <p class="card-text">Authentic Filipino cuisine with fresh seafood specialties. Located near Agoo Beach with ocean views.</p>
+                            <p><strong>Contact:</strong> (072) 123-4567</p>
+                            <p><strong>Address:</strong> Coastal Road, Agoo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card business-card h-100">
+                        <div class="card-header bg-success text-white">
+                            <h5><i class="fas fa-utensils me-2"></i>Restaurant</h5>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Lakbay Restaurant</h5>
+                            <p class="card-text">Traditional Ilocano dishes and local delicacies. Family-owned restaurant with homestyle cooking.</p>
+                            <p><strong>Contact:</strong> (072) 234-5678</p>
+                            <p><strong>Address:</strong> Main Street, Poblacion</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card business-card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5><i class="fas fa-hotel me-2"></i>Resort</h5>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Agoo Beach Resort</h5>
+                            <p class="card-text">Oceanfront accommodations with swimming pool, restaurant, and recreational activities.</p>
+                            <p><strong>Contact:</strong> (072) 345-6789</p>
+                            <p><strong>Address:</strong> Shoreline Ave, Agoo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card business-card h-100">
+                        <div class="card-header bg-primary text-white">
+                            <h5><i class="fas fa-home me-2"></i>Beach House</h5>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Sandy Shores Beach House</h5>
+                            <p class="card-text">Cozy beach houses for rent with full kitchen, ocean view, and private beach access.</p>
+                            <p><strong>Contact:</strong> (072) 456-7890</p>
+                            <p><strong>Address:</strong> Beachfront, Agoo</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card business-card h-100">
+                        <div class="card-header bg-warning text-dark">
+                            <h5><i class="fas fa-bed me-2"></i>Hotel</h5>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Heritage Inn Agoo</h5>
+                            <p class="card-text">Comfortable accommodation with historical theme rooms and modern amenities.</p>
+                            <p><strong>Contact:</strong> (072) 567-8901</p>
+                            <p><strong>Address:</strong> Heritage District, Poblacion</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card business-card h-100">
+                        <div class="card-header bg-warning text-dark">
+                            <h5><i class="fas fa-concierge-bell me-2"></i>Inn</h5>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Pueblo Inn</h5>
+                            <p class="card-text">Quaint inn with traditional architecture and personalized service for travelers.</p>
+                            <p><strong>Contact:</strong> (072) 678-9012</p>
+                            <p><strong>Address:</strong> Heritage Street, Agoo</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Contact Us</h2>
+                    <p class="lead">Get in touch for more information about Agoo Tourism</p>
+                </div>
+                
+                <div class="col-lg-8 mx-auto">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <form id="contactForm">
+                                <div class="mb-3">
+                                    <label for="name" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                                <button type="submit" class="btn custom-btn w-100">Send Message</button>
+                            </form>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <h5><i class="fas fa-map-marker-alt me-2 text-success"></i>Location</h5>
+                                    <p>Agoo, La Union<br>Philippines</p>
+                                    
+                                    <h5 class="mt-4"><i class="fas fa-phone me-2 text-success"></i>Phone</h5>
+                                    <p>(072) 123-4567</p>
+                                    
+                                    <h5 class="mt-4"><i class="fas fa-envelope me-2 text-success"></i>Email</h5>
+                                    <p>info@agootourism.gov.ph</p>
+                                    
+                                    <h5 class="mt-4"><i class="fas fa-clock me-2 text-success"></i>Office Hours</h5>
+                                    <p>Monday - Friday: 8:00 AM - 5:00 PM<br>Saturday: 9:00 AM - 4:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-5 map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3851.8249655261!2d120.49229077513128!3d16.51075198329169!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3391a5d5b5b5b5b5%3A0x5b5b5b5b5b5b5b5b!2sAgoo%2C%20La%20Union!5e0!3m2!1sen!2sph!4v1234567890123!5m2!1sen!2sph" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <h4><i class="fas fa-umbrella-beach me-2"></i>Agoo Tourism</h4>
+                    <p>Promoting sustainable tourism in Agoo, La Union since 2023. Preserving our heritage while building our future.</p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-white text-decoration-none">Home</a></li>
+                        <li><a href="#about" class="text-white text-decoration-none">About</a></li>
+                        <li><a href="#attractions" class="text-white text-decoration-none">Attractions</a></li>
+                        <li><a href="#events" class="text-white text-decoration-none">Events</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h5>Follow Us</h5>
+                    <div class="mt-3">
+                        <a href="#" class="social-icon text-white"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon text-white"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="social-icon text-white"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon text-white"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 bg-secondary">
+            <div class="text-center">
+                <p>&copy; 2023 Agoo Tourism. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Attraction Modals -->
+    <div class="modal fade" id="attraction1" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Basilica Minore of Our Lady of Charity</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="1.jpg" class="img-fluid mb-3" alt="Basilica Minore">
+                    <p>The Basilica Minore of Our Lady of Charity is one of the most important religious sites in Northern Philippines. Established in 1626, it houses the revered image of Our Lady of Charity and attracts thousands of pilgrims annually.</p>
+                    <p><strong>Location:</strong> Poblacion, Agoo, La Union</p>
+                    <p><strong>Significance:</strong> National shrine and pilgrimage center</p>
+                    <p><strong>Visiting Hours:</strong> Daily 5:00 AM - 8:00 PM</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attraction2" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agoo Beach</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="2.jpg" class="img-fluid mb-3" alt="Agoo Beach">
+                    <p>Agoo Beach offers a tranquil escape with its golden sands and clear waters. Perfect for swimming, sunbathing, and enjoying water sports. The beach features several food stalls serving fresh seafood and local delicacies.</p>
+                    <p><strong>Location:</strong> Coastal Road, Agoo, La Union</p>
+                    <p><strong>Facilities:</strong> Swimming area, picnic tables, restrooms</p>
+                    <p><strong>Best Time to Visit:</strong> Morning to early afternoon</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attraction3" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agoo Eco Park</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="OIP.jpg" class="img-fluid mb-3" alt="Eco Park">
+                    <p>Agoo Eco Park is a nature preserve that showcases the diverse flora and fauna of the region. The park features walking trails, picnic areas, and educational exhibits about local ecosystems.</p>
+                    <p><strong>Location:</strong> Mountain Road, Agoo, La Union</p>
+                    <p><strong>Activities:</strong> Hiking, bird watching, nature photography</p>
+                    <p><strong>Entrance Fee:</strong> PHP 20 per person</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attraction4" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Eagle of the North</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="eagle_of_the_north_by_wen1ci_df323ek-pre.jpg" class="img-fluid mb-3" alt="Eagle of the North">
+                    <p>The Eagle of the North is a majestic monument symbolizing strength, freedom, and the resilient spirit of Agoo and its people. This iconic landmark represents the town's pride and heritage.</p>
+                    <p><strong>Location:</strong> Heritage District, Poblacion, Agoo</p>
+                    <p><strong>Significance:</strong> Symbol of strength and freedom</p>
+                    <p><strong>Access:</strong> Free public access</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attraction5" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Public Plaza of Agoo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="OIP.webp" class="img-fluid mb-3" alt="Public Plaza">
+                    <p>The Public Plaza is the central gathering place of Agoo, featuring beautiful landscaping, historical markers, and space for community events. It's surrounded by important municipal buildings and shops.</p>
+                    <p><strong>Location:</strong> Poblacion, Agoo, La Union</p>
+                    <p><strong>Features:</strong> Gazebo, seating areas, historical markers</p>
+                    <p><strong>Events:</strong> Town fiestas, rallies, community gatherings</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="attraction6" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Agoo Cultural Center</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="istockphoto-2226943297-612x612.jpg" class="img-fluid mb-3" alt="Cultural Center">
+                    <p>The Cultural Center showcases Agoo's rich heritage through exhibits, performances, and workshops. It's a hub for preserving and promoting local arts, crafts, and traditions.</p>
+                    <p><strong>Location:</strong> Heritage District, Agoo, La Union</p>
+                    <p><strong>Exhibits:</strong> Traditional crafts, historical artifacts</p>
+                    <p><strong>Opening Hours:</strong> Tuesday-Sunday, 9:00 AM - 5:00 PM</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Form validation and submission
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const message = document.getElementById('message').value;
+            
+            if(name && email && message) {
+                alert('Thank you for your message! We will get back to you soon.');
+                this.reset();
+            } else {
+                alert('Please fill in all fields.');
+            }
+        });
+
+        // Add fade-in animation to sections when scrolled into view
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section-title').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
